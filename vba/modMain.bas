@@ -127,18 +127,24 @@ Private Sub InstallToolCore(ByVal quiet As Boolean)
     Dim wsSetup As Worksheet
     Dim wsList As Worksheet
     Dim hadCodes As Long
+    Dim sameLayout As Boolean
 
     Set wsSetup = EnsureSheet(SH_SETUP)
     Set wsList = EnsureSheet(SH_LIST)
     hadCodes = SuitabilityCount(wsSetup)
     BuildSetupSheet wsSetup
 
-    ' The columns have moved as inputs were added, so anything sitting on the
-    ' list belongs to the old layout and is now under the wrong heading.
-    ' Emptying it costs nothing: the next refresh rebuilds it from the files.
+    ' When the list's columns have moved, anything on it belongs to the old
+    ' layout and is now under the wrong heading, so it is emptied; the next
+    ' refresh rebuilds it from the files. When they have not, which is most
+    ' updates, it is left exactly as it is: ticks, typed "New ..." values and
+    ' all. Checked before the headers are rewritten, or it would always match.
+    sameLayout = ListLayoutIsCurrent(wsList)
     BuildListHeaders wsList
-    wsList.Range(wsList.Cells(2, 1), wsList.Cells(wsList.Rows.Count, C_FILECHK)).Hyperlinks.Delete
-    wsList.Range(wsList.Cells(2, 1), wsList.Cells(wsList.Rows.Count, C_FILECHK)).Clear
+    If Not sameLayout Then
+        wsList.Range(wsList.Cells(2, 1), wsList.Cells(wsList.Rows.Count, C_FILECHK)).Hyperlinks.Delete
+        wsList.Range(wsList.Cells(2, 1), wsList.Cells(wsList.Rows.Count, C_FILECHK)).Clear
+    End If
     SetColumnState wsList
     EnsureSheet SH_LOG
     BuildButtons wsSetup

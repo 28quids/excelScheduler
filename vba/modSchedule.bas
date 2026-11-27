@@ -451,7 +451,7 @@ End Function
 '
 ' Those cells hold the label and the value together in one merged cell:
 '
-'     "CLIENT: Laing O'Rourke"
+'     "CLIENT: Example Contractor Ltd"
 '
 ' so they become a concatenation of the label and the Metadata value. The cell
 ' reads exactly as before and keeps its formatting; it just stops being typed.
@@ -517,7 +517,7 @@ Private Function TitleBlockFormula(ByVal wsMeta As Worksheet, ByVal canonical As
 End Function
 
 
-' "CLIENT: Laing O'Rourke" -> "CLIENT". Everything from the colon on is the
+' "CLIENT: Example Contractor Ltd" -> "CLIENT". Everything from the colon on is the
 ' value, whatever it happens to be.
 Private Function LabelKey(ByVal cellText As String) As String
     Dim s As String

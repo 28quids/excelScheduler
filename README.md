@@ -43,7 +43,14 @@ says whether anything has changed, and on a Yes:
 
 1. saves a copy of the workbook next to it, in `_backup tool <date>`
 2. swaps in the new `modUtil`, `modSchedule` and `modMain`, always all three
-3. rebuilds the Setup sheet and buttons (your values are kept) and saves
+3. rebuilds the Setup sheet and buttons and saves
+
+**Only the code changes.** Everything typed into the workbook stays: the
+project details, options, project fields and suitability codes on Setup, the
+ScheduleList with its ticks and typed values, and the Log. The list is emptied
+only when an update changes its columns, and the next refresh fills it again.
+The version shown under the buttons comes from `TOOL_VERSION` in `modUtil`, so
+changing it in the source is all it takes for everyone to see the new number.
 
 It decides whether anything changed from the code itself, not the version
 number, so an update that kept the same `TOOL_VERSION` is still found. It
@@ -417,7 +424,7 @@ workbook that is already tidy is closed without saving and logged as unchanged.
 **Rename files** does a find and replace across schedule file names, on the
 ticked rows when any are ticked, otherwise on every row. The
 obvious use is swapping the `PROJECTNUMBER` placeholder in
-`Z9A...-PROJECTNUMBER-SC-M-...xlsx` for the real number across all 24 at once.
+`XYZ...-PROJECTNUMBER-SC-M-...xlsx` for the real number across all 24 at once.
 
 It takes **two presses**:
 
@@ -519,7 +526,7 @@ Both passes read references in the **path-qualified** form Excel uses whenever
 the other workbook is closed:
 
 ```excel
-='C:\Projects\[SRP1141-RAM-XX-XX-T-M-0023.xlsx]Revision Page'!B12
+='C:\Projects\[PRJ001-ORG-XX-XX-T-M-0023.xlsx]Revision Page'!B12
 ```
 
 That is always the form here, since the workbook a sheet was copied from is
@@ -646,7 +653,7 @@ live.
 Those cells hold the label and the value **in one cell**:
 
 ```
-"CLIENT: Laing O'Rourke"
+"CLIENT: Example Contractor Ltd"
 ```
 
 so the repair turns each into a concatenation:
@@ -902,8 +909,9 @@ is left alone.
   Verdana 7 capitals are (`TB_CHAR_W` in `modSchedule.bas`). A warning on the
   Log means check a print preview, not that anything was cut off for certain.
 - The ScheduleList columns changed in 1.2 (`RevDescription` and
-  `Classification` were added). `InstallTool` empties the list, and the first
-  refresh after it is a full one. Ticks on the old list are not carried over.
+  `Classification` were added). The first `InstallTool` or update onto 1.2
+  empties the list, and the first refresh after it is a full one. Ticks on the
+  old list are not carried over. After that the list is kept.
 - `DocumentNumber` comes from `CELL("filename")`, so it is blank until the file
   has been saved once.
 - The title cell is located within the first 60 rows / 10 columns of a sheet.
